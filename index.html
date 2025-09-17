@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PoseGen</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <link rel="icon" href="data:,">
+    <!-- <link rel="icon" href="./static/images/favicon.svg"> -->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+
+    <style>
+        .ablation-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #fafafa;
+            border-radius: 8px;
+            border-left: 4px solid #fafafa;
+        }
+
+        .ablation-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .ablation-section h3 {
+            margin-bottom: 1rem !important;
+            color: #363636;
+        }
+
+        .ablation-section p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .video-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .video-container:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container is-max-desktop">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <h1 class="title is-1 publication-title">PoseGen: In-Context LoRA Finetuning for Pose-Controllable Long Human Video Generation</h1>
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block">
+                                Jingxuan He<sup>1</sup>,</span>
+                            <span class="author-block">
+                                Busheng Su<sup>1</sup>,</span>
+                            <span class="author-block">
+                                Finn Wong<sup>1</sup>
+                            </span>
+                        </div>
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block"><sup>1</sup>Xiaoice</span>
+                        </div>
+
+                        <div class="column has-text-centered">
+                            <div class="publication-links">
+                                <span class="link-block">
+                                    <a href="https://arxiv.org/abs/2508.05091"
+                                        class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon">
+                                            <i class="ai ai-arxiv"></i>
+                                        </span>
+                                        <span>arXiv</span>
+                                    </a>
+                                </span>
+                                <span class="link-block">
+                                    <a href="https://github.com/Jessie459/PoseGen"
+                                        class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon">
+                                            <i class="fab fa-github"></i>
+                                        </span>
+                                        <span>Code</span>
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero is-light is-small">
+        <div class="hero-body">
+            <div class="container">
+                <div id="results-carousel" class="carousel results-carousel">
+                    <div class="item">
+                        <video poster="" id="demo1" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo2" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo3" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo3.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo4" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo5" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo5.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo6" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo6.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo7" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo7.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo8" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo8.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo9" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo9.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="item">
+                        <video poster="" id="demo10" autoplay controls muted loop playsinline height="75%">
+                            <source src="./static/videos/demo10.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <!-- Abstract. -->
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            Generating long, temporally coherent videos with precise control over subject identity and
+                            motion is a formidable challenge for current diffusion models, which often suffer from
+                            identity drift and are limited to short clips. We introduce PoseGen, a novel framework that
+                            generates arbitrarily long videos of a specific subject from a single reference image and a
+                            driving pose sequence. Our core innovation is an in-context LoRA finetuning strategy that
+                            injects subject appearance at the token level for identity preservation, while
+                            simultaneously conditioning on pose information at the channel level for fine-grained motion
+                            control. To overcome duration limits, PoseGen pioneers an interleaved segment generation
+                            method that seamlessly stitches video clips together, using a shared KV cache mechanism and
+                            a specialized transition process to ensure background consistency and temporal smoothness.
+                            Trained on a remarkably small 33-hour video dataset, extensive experiments show that PoseGen
+                            significantly outperforms state-of-the-art methods in identity fidelity, pose accuracy, and
+                            its unique ability to produce coherent, artifact-free videos of unlimited duration.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--/ Abstract. -->
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+
+            <div class="columns is-centered">
+                <div class="column is-full-width">
+                    <h2 class="title is-3">Comparison with State-of-the-Art Methods</h2>
+
+                    <div class="content has-text-justified">
+                        <p>
+                            The following videos present generation results of MimicMotion, DisPose, StableAnimator,
+                            UniAnimate-DiT, HumanDiT, and PoseGen (Ours), respectively.
+                        </p>
+                    </div>
+
+                    <div class="content has-text-centered">
+                        <video id="comparison1" controls muted preload playsinline width="100%">
+                            <source src="./static/videos/comparison1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <div class="content has-text-centered">
+                        <video id="comparison2" controls muted preload playsinline width="100%">
+                            <source src="./static/videos/comparison2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div class="columns is-centered">
+                <div class="column is-full-width">
+                    <h2 class="title is-3">Ablation Study</h2>
+
+                    <!-- Background KV-Sharing Section -->
+                    <div class="ablation-section">
+                        <h3 class="title is-4">Background KV-Sharing (BG KV)</h3>
+                        <p>
+                            The following videos present generation results of source segment (Target BG), current
+                            segment (w/o BG KV), current segment (w/ BG KV, w/o attention mask), and current segment (w/
+                            BG KV, w/ attention mask), respectively.
+                        </p>
+
+                        <div class="video-container">
+                            <div class="content has-text-centered">
+                                <video id="ablation_bgkv1" controls muted preload playsinline width="75%">
+                                    <source src="./static/videos/ablation_bgkv1.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+
+                        <div class="video-container">
+                            <div class="content has-text-centered">
+                                <video id="ablation_bgkv2" controls muted preload playsinline width="75%">
+                                    <source src="./static/videos/ablation_bgkv2.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Long Video Generation Section -->
+                    <div class="ablation-section">
+                        <h3 class="title is-4">Long Video Generation</h3>
+                        <p>
+                            The following videos present generation results of Base + FreeNoise, Base + StreamingT2V,
+                            and PoseGen (Ours), respectively.
+                        </p>
+
+                        <div class="video-container">
+                            <div class="content has-text-centered">
+                                <video id="ablation_longvideo" controls muted preload playsinline width="75%">
+                                    <source src="./static/videos/ablation_long.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+
+</html>
